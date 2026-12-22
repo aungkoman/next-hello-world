@@ -135,7 +135,12 @@ export async function saveProduct(data: FormData) {
 export async function removeProduct(data: FormData) {
   await requireUser();
   return write(async () => {
-    await prisma.product.delete({ where: { id: id.parse(data.get("id")) } });
+    const productId = id.parse(data.get("id"));
+    // ON DELETE SET NULL would otherwise turn a draft's hidden banner into a live, unlinked one.
+    await prisma.$transaction([
+      prisma.banner.updateMany({ where: { productId }, data: { active: false } }),
+      prisma.product.delete({ where: { id: productId } }),
+    ]);
   });
 }
 

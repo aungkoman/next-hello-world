@@ -4,7 +4,7 @@ import { prisma } from "../lib/db";
 import { seedMenu } from "./demo";
 
 async function main() {
-  const email = z.email().max(190).parse(process.env.ADMIN_EMAIL?.trim().toLowerCase());
+  const email = z.email().max(254).parse(process.env.ADMIN_EMAIL?.trim().toLowerCase());
   const password = process.env.ADMIN_PASSWORD;
   if (!password || password.length < 12 || truncates(password)) {
     throw Error("Provide ADMIN_PASSWORD of at least 12 characters and at most 72 bytes");

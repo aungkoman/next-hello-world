@@ -41,7 +41,7 @@ The optional demo uses illustrative MMK prices, translations and [stock photogra
 | Categories | Create sections, supply Myanmar labels and order them by display number. Move products before deleting a section. |
 | Menu items | Start with a draft. Set a price in whole kyat or enter size and crust combinations. The lowest variant sets the starting price. Publish when ready and toggle sold out from the list. |
 | Promotions | Choose one discount per product, optionally scheduled in Myanmar time. It applies to every variant. |
-| Banners | Upload a photo and optionally link a product. A banner linked to a draft stays hidden. |
+| Banners | Upload a photo and optionally link a product. A banner linked to a draft stays hidden. Deleting an item unlinks and deactivates its banners. |
 | QR codes | Download PNG or SVG. The code points to `AUTH_URL` plus `/menu`. The next page load picks up menu edits without another print run. |
 | Settings and users | Administrators manage the name, logo, staff accounts and roles. Editors manage the menu and QR downloads. |
 

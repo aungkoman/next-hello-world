@@ -90,3 +90,40 @@ test("restaurant settings appear on the public menu", async ({ page }) => {
     await expect(page.getByText("Settings saved")).toBeVisible();
   }
 });
+
+test("deleting a draft keeps its banner hidden until staff reactivate it", async ({ page }) => {
+  const id = randomUUID().slice(0, 8);
+  const name = "Draft " + id;
+  const title = "Upcoming " + id;
+  await login(page);
+  await page.goto("/admin/products/new");
+  await page.getByLabel("Name (English)").fill(name);
+  await page.getByLabel("Price (MMK)").fill("5000");
+  await page.getByText("Save item").click();
+  await expect(page).toHaveURL(/\/admin\/products$/);
+
+  await page.goto("/admin/banners");
+  await page.getByRole("button", { name: "Add banner" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Title (English)", { exact: true }).fill(title);
+  await dialog.getByLabel("Linked item").selectOption({ label: name + " (Draft)" });
+  await dialog.locator("input[type=file]").setInputFiles("public/food/cheese.jpg");
+  await dialog.getByRole("button", { name: "Save banner" }).click();
+  const banner = page.locator(".adm-list-row").filter({ hasText: title });
+  await expect(banner).toContainText("Hidden");
+  page.on("dialog", (prompt) => prompt.accept());
+  await page.goto("/admin/products");
+  await page.getByLabel("Delete " + name).click();
+  await expect(page.getByLabel("Delete " + name)).toHaveCount(0);
+  try {
+    await page.goto("/menu");
+    expect(await page.content()).not.toContain(title);
+    await page.goto("/admin/banners");
+    await expect(banner).toContainText("No link");
+    await expect(banner).toContainText("Hidden");
+  } finally {
+    await page.goto("/admin/banners");
+    await page.getByLabel("Delete " + title).click();
+    await expect(banner).toHaveCount(0);
+  }
+});
