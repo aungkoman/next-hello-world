@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", "Noto Sans Myanmar Variable", sans-serif;
+}
+body {font-family: var(--font-sans); color:#1b2c23;}
+button:not(:disabled),summary,select:not(:disabled){cursor:pointer}
+:focus-visible {outline: 3px solid #db8e2c;outline-offset: 3px}

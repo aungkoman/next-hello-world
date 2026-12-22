@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+model User {
+  id             Int     @id @default(autoincrement())
+  email          String  @unique @db.VarChar(254)
+  name           String
+  passwordHash   String
+  role           Role    @default(EDITOR)
+  active         Boolean @default(true)
+  sessionVersion Int     @default(0)
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  nameMy    String    @default("")
+  sortOrder Int       @default(0)
+  products  Product[]
+}
+
+model Product {
+  id            Int        @id @default(autoincrement())
+  categoryId    Int
+  category      Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  slug          String     @unique
+  name          String
+  nameMy        String     @default("")
+  description   String     @db.Text
+  descriptionMy String     @db.Text
+  image         String?    @db.VarChar(1024)
+  price         Int
+  available     Boolean    @default(true)
+  published     Boolean    @default(false)
+  bestSeller    Boolean    @default(false)
+  isNew         Boolean    @default(false)
+  spicy         Boolean    @default(false)
+  sortOrder     Int        @default(0)
+  variants      Variant[]
+  promotion     Promotion?
+  banners       Banner[]
+}
+
+model Variant {
+  id        Int     @id @default(autoincrement())
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size      String
+  crust     String
+  price     Int
+
+  @@unique([productId, size, crust])
+}
+
+model Banner {
+  id         Int      @id @default(autoincrement())
+  title      String
+  titleMy    String   @default("")
+  subtitle   String
+  subtitleMy String   @default("")
+  image      String   @db.VarChar(1024)
+  productId  Int?
+  product    Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  sortOrder  Int      @default(0)
+  active     Boolean  @default(true)
+}
+
+model Promotion {
+  id        Int       @id @default(autoincrement())
+  productId Int       @unique
+  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  title     String
+  titleMy   String    @default("")
+  percent   Int
+  startsAt  DateTime?
+  endsAt    DateTime?
+  active    Boolean   @default(true)
+}
+
+model Settings {
+  id   Int     @id @default(1)
+  name String  @default("The Pizza Company")
+  logo String? @db.VarChar(1024)
+}

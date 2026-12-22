@@ -1,0 +1,17 @@
+# Only application inputs enter the build context.
+**
+!package.json
+!package-lock.json
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!app/
+!app/**
+!lib/
+!lib/**
+!prisma/
+!prisma/**
+!public/
+!public/**
+**/.env*
+**/*.log
