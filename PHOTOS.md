@@ -20,4 +20,4 @@ The sample dishes use stock photos licensed under the [Pexels License](https://w
 
 The group photo displayed with the drinks comes from the supplied menu spread for pages 11–12. The app uses a web-optimized copy of the spread and displays its lower section above the price list.
 
-The seven files in [public/food/pizzas/](public/food/pizzas/) are WebP copies of the supplied transparent pizza photos. See [the image index](doc/README.md#pizza-photos) for the original PNGs and product slugs.
+All 17 files in [public/food/pizzas/](public/food/pizzas/) are WebP copies of the supplied transparent pizza photos. See [the image index](doc/README.md#pizza-photos) for the original PNGs archived in the repository, supplied WebPs and product slugs.

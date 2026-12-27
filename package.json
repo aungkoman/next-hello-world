@@ -11,6 +11,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:drinks": "tsx prisma/import-drinks.ts",
     "db:printed-menu": "tsx prisma/import-printed-menu.ts",
+    "db:menu-images": "tsx prisma/import-menu-images.ts",
     "db:seed": "tsx prisma/seed.ts",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test"

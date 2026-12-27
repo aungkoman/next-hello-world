@@ -32,7 +32,7 @@ npm run dev
 
 Open [the public menu](http://localhost:3000/menu) or [sign in](http://localhost:3000/admin/login). Omit `-- --demo` for a blank menu. The seed skips sample products if categories already exist. It never changes the password or role of an existing account. Remove bootstrap credentials from the environment after setup on a real server.
 
-The optional demo includes 48 printed menu items and nine sample dishes. To import the printed menu into an existing database, run `npm run db:printed-menu` and `npm run db:drinks`. The food import also fills missing photos for seven pizzas. See [menu images and seed data](doc/README.md) for the source files, upgrade notes and instructions for a menu without sample dishes. Review the prices and Myanmar translations before launch.
+The optional demo includes 48 printed menu items and nine sample dishes. To import the printed menu into an existing database, run `npm run db:printed-menu` and `npm run db:drinks`. The food import also links all 17 supplied pizza photos, fills missing photos and replaces the old Hawaiian stock image. To update photos only on an existing database, run `npm run db:menu-images`; custom staff photos, prices and availability are preserved. See [menu images and seed data](doc/README.md) for the source files, upgrade notes and instructions for a menu without sample dishes. Review the prices and Myanmar translations before launch.
 
 ## Managing the menu
 

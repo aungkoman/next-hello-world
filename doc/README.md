@@ -1,6 +1,6 @@
 # Menu images and seed data
 
-The printed menu has **48 products**. Prices are whole Myanmar kyat (MMK). The [original PNGs](images/) are linked from each seed file using relative `sourceImage` paths.
+The printed menu has **48 products**. Prices are whole Myanmar kyat (MMK). The [archived original PNGs](images/) are linked from the seed data using relative `sourceImage` paths. Other supplied pizza photos are stored directly as optimized WebP assets.
 
 | Seed file | Contents | Import command |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ npm run db:drinks
 
 For a development demo, use `npm run db:seed -- --demo` instead. It loads both printed files and adds the nine sample dishes only if there are no categories yet.
 
-The imports add missing products by slug. Repeating the commands preserves existing prices, variants, availability and staff photos. The food import fills empty photo fields for the seven pizzas below. The drink import moves the original Fresh Lemonade and Iced Tea samples to drafts when they still match the old demo entries.
+The imports add missing products by slug. Repeating the commands preserves existing prices, variants, availability and staff photos. The food import fills empty photo fields for all 17 pizzas below and replaces the old Hawaiian stock photo. Run `npm run db:menu-images` to backfill only images on existing products; custom staff photos are preserved. The drink import moves the original Fresh Lemonade and Iced Tea samples to drafts when they still match the old demo entries.
 
 **Older demos** may already have a Hawaiian pizza with sample pricing. Review that item in the admin panel because the import preserves its existing prices. New databases use the printed Hawaiian starting at 18,900 Ks.
 
@@ -32,7 +32,7 @@ The imports add missing products by slug. Repeating the commands preserves exist
 
 ## Pizza photos
 
-| Original PNG | Menu slug | Starting price |
+| Archived PNG or supplied WebP | Menu slug | Starting price |
 | --- | --- | ---: |
 | [Double Pepperoni](images/Double-Pepperoni.png) | `double-pepperoni` | 18,900 Ks |
 | [Chicken Caldo](images/Chicken-Caldo.png) | `chicken-caldo` | 16,900 Ks |
@@ -41,5 +41,15 @@ The imports add missing products by slug. Repeating the commands preserves exist
 | [BBQ Chicken Deluxe](images/BBQ-Chicken-Deluxe.png) | `bbq-chicken-deluxe` | 18,900 Ks |
 | [Ham & Crab stick](images/Ham-Crab-Sticks.png) | `ham-crab-stick` | 18,900 Ks |
 | [BBQ Pork Deluxe](images/BBQ-Pork-Deluxe.png) | `bbq-pork-deluxe` | 20,900 Ks |
+| [Veggie](../public/food/pizzas/veggie.webp) | `veggie` | 16,900 Ks |
+| [Hawaiian](../public/food/pizzas/hawaiian.webp) | `hawaiian` | 18,900 Ks |
+| [Chicken Trio](../public/food/pizzas/chicken-trio.webp) | `chicken-trio` | 18,900 Ks |
+| [Ham & Mushroom](../public/food/pizzas/ham-mushroom.webp) | `ham-mushroom` | 18,900 Ks |
+| [Meat Deluxe](../public/food/pizzas/meat-deluxe.webp) | `meat-deluxe` | 20,900 Ks |
+| [Super Deluxe](../public/food/pizzas/super-deluxe.webp) | `super-deluxe` | 20,900 Ks |
+| [Seafood Deluxe](../public/food/pizzas/seafood-deluxe.webp) | `seafood-deluxe` | 21,900 Ks |
+| [Shrimp Cocktail](../public/food/pizzas/shrimp-cocktail.webp) | `shrimp-cocktail` | 21,900 Ks |
+| [Seafood cocktail](../public/food/pizzas/seafood-cocktail.webp) | `seafood-cocktail` | 21,900 Ks |
+| [Tropical Seafood](../public/food/pizzas/tropical-seafood.webp) | `tropical-seafood` | 21,900 Ks |
 
-The app serves [pizza WebPs](../public/food/pizzas/) and the [beverage spread](../public/food/drinks.webp) from `public/food/`. Docker includes the seed JSON and web images. The original PNGs stay in this directory.
+The app serves [pizza WebPs](../public/food/pizzas/) and the [beverage spread](../public/food/drinks.webp) from `public/food/`. Docker includes the seed JSON and web images. Seven pizza PNGs and the beverage source PNG remain archived in this directory; the remaining ten pizza images are stored as WebP assets in `public/food/pizzas/`.

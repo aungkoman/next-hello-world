@@ -77,7 +77,7 @@
           "nameMy": "ဟင်းသီးဟင်းရွက်ပီဇာ",
           "price": 16900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/veggie.webp",
           "variants": [
             {
               "size": "Small",
@@ -272,7 +272,7 @@
           "nameMy": "ဟာဝိုင်ယန်ပီဇာ",
           "price": 18900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/hawaiian.webp",
           "variants": [
             {
               "size": "Small",
@@ -402,7 +402,7 @@
           "nameMy": "ကြက်သားသုံးမျိုးပီဇာ",
           "price": 18900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/chicken-trio.webp",
           "variants": [
             {
               "size": "Small",
@@ -532,7 +532,7 @@
           "nameMy": "ဝက်ပေါင်ခြောက်နှင့် မှိုပီဇာ",
           "price": 18900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/ham-mushroom.webp",
           "variants": [
             {
               "size": "Small",
@@ -662,7 +662,7 @@
           "nameMy": "အသားဒီလပ်စ်ပီဇာ",
           "price": 20900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/meat-deluxe.webp",
           "variants": [
             {
               "size": "Small",
@@ -792,7 +792,7 @@
           "nameMy": "စူပါဒီလပ်စ်ပီဇာ",
           "price": 20900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/super-deluxe.webp",
           "variants": [
             {
               "size": "Small",
@@ -857,7 +857,7 @@
           "nameMy": "ပင်လယ်စာ ဒီလပ်စ်ပီဇာ",
           "price": 21900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/seafood-deluxe.webp",
           "variants": [
             {
               "size": "Small",
@@ -922,7 +922,7 @@
           "nameMy": "ပုစွန်ကော့တေးပီဇာ",
           "price": 21900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/shrimp-cocktail.webp",
           "variants": [
             {
               "size": "Small",
@@ -987,7 +987,7 @@
           "nameMy": "ပင်လယ်စာကော့တေးပီဇာ",
           "price": 21900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/seafood-cocktail.webp",
           "variants": [
             {
               "size": "Small",
@@ -1052,7 +1052,7 @@
           "nameMy": "ထရော့ပီကယ် ပင်လယ်စာပီဇာ",
           "price": 21900,
           "sourceImage": null,
-          "image": null,
+          "image": "/food/pizzas/tropical-seafood.webp",
           "variants": [
             {
               "size": "Small",

@@ -11,7 +11,7 @@ export async function seedPrintedMenu(tx: Prisma.TransactionClient) {
     for (const [sortOrder, item] of products.entries()) {
       // Keep a product's prices together. In particular, older demos may already
       // have a Hawaiian pizza with a different set of crusts and prices.
-      const product = await tx.product.upsert({
+      await tx.product.upsert({
         where: { slug: item.slug },
         update: {},
         create: {
@@ -29,12 +29,29 @@ export async function seedPrintedMenu(tx: Prisma.TransactionClient) {
           variants: item.variants.length ? { create: item.variants } : undefined,
         },
       });
-      if (item.image && !product.image) {
-        await tx.product.updateMany({
-          where: { id: product.id, image: null },
-          data: { image: item.image },
-        });
-      }
+    }
+  }
+  await seedMenuImages(tx);
+}
+
+// Only fill missing images or replace the old Hawaiian stock photo.
+// Staff-provided photos and other product fields remain untouched.
+export async function seedMenuImages(tx: Prisma.TransactionClient) {
+  for (const { name, products } of menu.categories) {
+    for (const item of products) {
+      if (!item.image) continue;
+      await tx.product.updateMany({
+        where: {
+          slug: item.slug,
+          category: { name },
+          OR: [
+            { image: null },
+            { image: "" },
+            ...(item.slug === "hawaiian" ? [{ image: "/food/hawaiian.jpg" }] : []),
+          ],
+        },
+        data: { image: item.image },
+      });
     }
   }
 }
