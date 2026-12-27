@@ -6,6 +6,7 @@ import Image from "next/image";
 import localFont from "next/font/local";
 import {
   ArrowRight,
+  CanSoda,
   ChefHat,
   ChevronDown,
   ChevronLeft,
@@ -23,8 +24,9 @@ import {
 } from "lucide-react";
 import type { getMenu, MenuProduct } from "@/lib/menu";
 import Brand from "./Brand";
+import DrinkPhoto from "./DrinkPhoto";
 import { Myanmar, useLanguage } from "./language";
-import { ProductCard, ProductDialog, ProductLink } from "./Product";
+import { DrinkList, ProductCard, ProductDialog, ProductLink } from "./Product";
 import styles from "./menu.module.css";
 
 const display = localFont({
@@ -106,18 +108,25 @@ function Featured({ banners, products }: Pick<MenuData, "banners"> & { products:
   );
 }
 
+function drinkIcon(category: string) {
+  switch (category.trim().toLowerCase()) {
+    case "beverages":
+      return CupSoda;
+    case "soft drinks":
+      return CanSoda;
+  }
+}
+
 function categoryIcon(category: string) {
-  switch (category.toLowerCase()) {
+  switch (category.trim().toLowerCase()) {
     case "pizza":
       return Pizza;
     case "pasta":
       return Soup;
     case "appetizers":
       return Drumstick;
-    case "beverages":
-      return CupSoda;
     default:
-      return Utensils;
+      return drinkIcon(category) ?? Utensils;
   }
 }
 
@@ -168,17 +177,24 @@ function Catalog({
     }
   }
 
-  const best = !categoryId && !term && !filter ? products.filter((item) => item.bestSeller) : [];
+  // Keep drinks together so every size and price stays visible in the list.
+  const drinks = new Set(categories.filter((group) => drinkIcon(group.name)).map((group) => group.id));
+  const best =
+    !categoryId && !term && !filter
+      ? products.filter((item) => item.bestSeller && !drinks.has(item.categoryId))
+      : [];
   const groups = [
-    { id: 0, label: t("Best sellers", "အရောင်းရဆုံးများ"), items: best },
+    { id: 0, label: t("Best sellers", "အရောင်းရဆုံးများ"), items: best, DrinkIcon: undefined },
     ...categories
       .filter((group) => !categoryId || categoryId === group.id)
       .map((group) => ({
         id: group.id,
         label: name(group),
-        items: group.products.filter((item) => !(best.length && item.bestSeller) && matches(item)),
+        DrinkIcon: drinkIcon(group.name),
+        items: group.products.filter((item) => !best.includes(item) && matches(item)),
       })),
   ].filter((group) => group.items.length);
+  const firstDrink = groups.find((group) => group.DrinkIcon);
 
   return (
     <>
@@ -228,7 +244,9 @@ function Catalog({
         <h1 className="sr-only">
           {settings.name} · {t("Menu", "မီနူး")}
         </h1>
-        {banners.length > 0 && !term && !filter && <Featured banners={banners} products={products} />}
+        {banners.length > 0 && !term && !filter && !drinks.has(categoryId) && (
+          <Featured banners={banners} products={products} />
+        )}
         <div>
           <div className={styles.bar} ref={bar}>
             <nav className={styles.categories} aria-label={t("Categories", "အမျိုးအစားများ")}>
@@ -278,12 +296,25 @@ function Catalog({
           )}
           {groups.map((group) => (
             <section className={styles.group} key={group.id}>
-              <h2>{group.label}</h2>
-              <div className={styles.grid}>
-                {group.items.map((product) => (
-                  <ProductCard key={product.id} product={product} showStar={!!group.id} />
-                ))}
-              </div>
+              {group === firstDrink && <DrinkPhoto />}
+              {group.DrinkIcon ? (
+                <>
+                  <h2 className={styles.drinkHeading}>
+                    <group.DrinkIcon aria-hidden="true" />
+                    {group.label}
+                  </h2>
+                  <DrinkList items={group.items} />
+                </>
+              ) : (
+                <>
+                  <h2>{group.label}</h2>
+                  <div className={styles.grid}>
+                    {group.items.map((product) => (
+                      <ProductCard key={product.id} product={product} showStar={!!group.id} />
+                    ))}
+                  </div>
+                </>
+              )}
             </section>
           ))}
           {!groups.length && (
@@ -308,7 +339,9 @@ function Catalog({
           )}
         </div>
       </main>
-      {selected && <ProductDialog key={selected.id} product={selected} />}
+      {selected && (
+        <ProductDialog key={selected.id} product={selected} drink={drinks.has(selected.categoryId)} />
+      )}
     </>
   );
 }

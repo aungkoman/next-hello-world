@@ -1,3 +1,4 @@
+import { seedDrinks } from "./drinks";
 import type { Prisma } from "@prisma/client";
 
 // Illustrative dishes, translations and MMK amounts for local development.
@@ -100,28 +101,6 @@ const menu: [string, string, [string, string, string, number, string, string][]]
       ],
     ],
   ],
-  [
-    "Beverages",
-    "အဖျော်ယမကာ",
-    [
-      [
-        "lemonade",
-        "Fresh Lemonade",
-        "သံပရာရည်",
-        3500,
-        "Freshly squeezed lemon juice served over ice.",
-        "လတ်ဆတ်သော သံပရာရည်အေး",
-      ],
-      [
-        "iced-tea",
-        "Iced Tea",
-        "လက်ဖက်ရည်အေး",
-        2900,
-        "Lightly sweetened black tea with ice.",
-        "အချိုပေါ့ လက်ဖက်ရည်အေး",
-      ],
-    ],
-  ],
 ];
 
 function options(base: number) {
@@ -178,4 +157,5 @@ export async function seedMenu(tx: Prisma.TransactionClient) {
       });
     }
   }
+  await seedDrinks(tx);
 }

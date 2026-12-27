@@ -376,6 +376,59 @@
 .prices td:last-child { font-weight: 750; color: var(--green); }
 .prices del { display: inline-block; }
 
+.drinkHeading { display: flex; align-items: center; gap: 10px; }
+.drinkHeading svg, .drinkDetail svg { color: var(--green); }
+.drinkList {
+  column-count: 2;
+  column-gap: 38px;
+  column-rule: 1px solid var(--line);
+  padding: 6px 20px;
+  border-radius: 19px;
+  border: 1px solid #ece9de;
+  background: white;
+  box-shadow: 0 3px 6px #39230005;
+}
+.drinkList li { break-inside: avoid; }
+.drinkList li + li { border-top: 1px solid #efeee7; }
+.drink {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding-block: 12px;
+}
+.drink > svg { color: var(--green); flex: none; }
+.drink:hover h3 { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.drinkName { flex: 1; min-width: 0; }
+.drinkName h3 { font-size: 17px; font-weight: 680; line-height: 1.35; }
+.drinkName .badges:not(:empty) { margin-top: 6px; }
+.drinkPrices {
+  display: grid;
+  gap: 4px;
+  max-width: 64%;
+  text-align: right;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.drinkPrices > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.drinkPrices span { font-size: 14px; color: var(--muted); font-weight: 550; text-align: left; }
+.drinkPrices strong { font-variant-numeric: tabular-nums; color: var(--green); font-weight: 780; }
+.drinkPrices del { display: block; }
+.drinkDetail {
+  padding: 22px 26px;
+  background: #eef5ed;
+  border-bottom: 1px solid var(--line);
+}
+.detailText h2 + :is(.price, .prices) { margin-top: 15px; }
+@media (max-width: 830px) {
+  .drinkList { column-count: 1; padding: 4px 14px; border-radius: 14px; }
+  .drink { gap: 7px; min-height: 52px; }
+  .drinkName h3, .drinkPrices { font-size: 15px; }
+  .drinkPrices > div { gap: 9px; }
+  .drinkPrices span { font-size: 13px; }
+  .drinkDetail { padding: 21px 20px; }
+}
+
 .page:lang(my) :is(h2, h3, .eyebrow, .cardText p, .badges span) {
   letter-spacing: normal;
   line-height: 1.85;

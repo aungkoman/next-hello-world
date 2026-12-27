@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, Flame, Pizza, Star, X } from "lucide-react";
+import { ArrowUpRight, ChevronRight, CupSoda, Flame, Pizza, Star, X } from "lucide-react";
 import type { MenuProduct } from "@/lib/menu";
 import { discounted } from "@/lib/prices";
 import { useLanguage } from "./language";
@@ -115,6 +115,47 @@ export function ProductCard({ product, showStar }: Props & { showStar: boolean }
   );
 }
 
+export function DrinkList({ items }: { items: MenuProduct[] }) {
+  const { name, option } = useLanguage();
+  return (
+    <ul className={styles.drinkList}>
+      {items.map((product) => (
+        <li key={product.id}>
+          <ProductLink
+            product={product}
+            className={styles.drink}
+            describedBy={`status-${product.id} price-${product.id}`}
+          >
+            <div className={styles.drinkName}>
+              <h3>{name(product)}</h3>
+              <div id={`status-${product.id}`}>
+                <Badges product={product} showStar />
+              </div>
+            </div>
+            <div className={styles.drinkPrices} id={`price-${product.id}`}>
+              {product.variants.length ? (
+                product.variants.map((variant) => (
+                  <div key={variant.id}>
+                    <span>{[option(variant.size), option(variant.crust)].filter(Boolean).join(" · ")}</span>
+                    <strong>
+                      <Price product={product} value={variant.price} />
+                    </strong>
+                  </div>
+                ))
+              ) : (
+                <strong>
+                  <Price product={product} />
+                </strong>
+              )}
+            </div>
+            <ChevronRight size={16} aria-hidden="true" />
+          </ProductLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Prices({ product }: Props) {
   const { t, option } = useLanguage();
   const { variants, promotion } = product;
@@ -156,7 +197,7 @@ function Prices({ product }: Props) {
   );
 }
 
-export function ProductDialog({ product }: Props) {
+export function ProductDialog({ product, drink }: Props & { drink: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { t, name } = useLanguage();
   useEffect(() => {
@@ -187,13 +228,21 @@ export function ProductDialog({ product }: Props) {
         <X size={20} />
       </button>
       <div className={styles.detail}>
-        <div className={styles.photo}>
-          <Photo product={product} large />
-        </div>
+        {drink && !product.image ? (
+          <div className={styles.drinkDetail}>
+            <CupSoda size={28} aria-hidden="true" />
+          </div>
+        ) : (
+          <div className={styles.photo}>
+            <Photo product={product} large />
+          </div>
+        )}
         <div className={styles.detailText}>
           <Badges product={product} showStar />
           <h2 id="product-name">{name(product)}</h2>
-          <p>{t(product.description, product.descriptionMy)}</p>
+          {t(product.description, product.descriptionMy) && (
+            <p>{t(product.description, product.descriptionMy)}</p>
+          )}
           <Prices product={product} />
         </div>
       </div>

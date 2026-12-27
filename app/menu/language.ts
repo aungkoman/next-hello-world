@@ -12,6 +12,7 @@ const optionNames: Record<string, string> = {
   cheese: "ချိစ်",
   "cheese crust": "ချိစ်အနားသား",
   regular: "ပုံမှန်",
+  pitcher: "တစ်ကရား",
 };
 
 export function useLanguage() {

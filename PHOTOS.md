@@ -17,3 +17,5 @@ The sample menu uses stock photos licensed under the [Pexels License](https://ww
 | fries.jpg | [Jahra Tasfia Reza](https://www.pexels.com/@jahratreza/) | [Delicious French Fries with Ketchup on Wooden Board](https://www.pexels.com/photo/delicious-french-fries-with-ketchup-on-wooden-board-39850007/) |
 | lemonade.jpg | [Oben Kural](https://www.pexels.com/@obenkural/) | [Photo of Pouring Lemon Juice into a Glass](https://www.pexels.com/photo/photo-of-pouring-lemon-juice-into-a-glass-18490285/) |
 | iced-tea.jpg | [Shameel mukkath](https://www.pexels.com/@shameel-mukkath-3421394/) | [Cold Drink with Lemon Slices](https://www.pexels.com/photo/cold-drink-with-lemon-slices-11009226/) |
+
+The group photo displayed with the drinks comes from the supplied menu spread for pages 11–12. The app uses a web-optimized copy of the spread and displays its lower section above the price list.

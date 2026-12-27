@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "db:migrate": "prisma migrate deploy",
+    "db:drinks": "tsx prisma/import-drinks.ts",
     "db:seed": "tsx prisma/seed.ts",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test"
