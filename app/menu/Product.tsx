@@ -50,7 +50,10 @@ function Photo({ product, large = false }: Props & { large?: boolean }) {
         large ? "(max-width: 620px) 100vw, 600px" : "(max-width: 700px) 50vw, (max-width: 1000px) 33vw, 310px"
       }
       loading={large ? "eager" : "lazy"}
-      style={{ objectFit: "cover", filter: product.available ? undefined : "grayscale(85%)" }}
+      style={{
+        objectFit: product.image.startsWith("/food/pizzas/") ? "contain" : "cover",
+        filter: product.available ? undefined : "grayscale(85%)",
+      }}
     />
   );
 }

@@ -1,0 +1,116 @@
+{
+  "currency": "MMK",
+  "sourceImage": "../images/11-12-Beverages.png",
+  "categories": [
+    {
+      "name": "Beverages",
+      "nameMy": "အဖျော်ယမကာ",
+      "sortOrder": 4,
+      "products": [
+        {
+          "slug": "kiwi-sparkle",
+          "name": "Kiwi Sparkle",
+          "nameMy": "ကီဝီဆိုဒါ",
+          "price": 7500
+        },
+        {
+          "slug": "sparkling-green-apple",
+          "name": "Sparkling Green Apple",
+          "nameMy": "ပန်းသီးစိမ်းဆိုဒါ",
+          "price": 7500
+        },
+        {
+          "slug": "grape-soda",
+          "name": "Grape soda",
+          "nameMy": "စပျစ်ဆိုဒါ",
+          "price": 7500
+        },
+        {
+          "slug": "deep-sea-soda",
+          "name": "Deep Sea Soda",
+          "nameMy": "ဒီပ်စီးဆိုဒါ",
+          "price": 7500
+        },
+        {
+          "slug": "raspberry-refresher",
+          "name": "Raspberry Refresher",
+          "nameMy": "ရက်စ်ဘယ်ရီဖျော်ရည်",
+          "price": 7500
+        },
+        {
+          "slug": "iced-lemon-tea",
+          "name": "Iced Lemon Tea",
+          "nameMy": "လီမွန်လက်ဖက်ရည်အေး",
+          "price": 5500
+        },
+        {
+          "slug": "watermelon-frappe",
+          "name": "Watermelon Frappe",
+          "nameMy": "ဖရဲသီးရေခဲဖျော်",
+          "price": 8500
+        },
+        {
+          "slug": "lemon-lime-soda",
+          "name": "Lemon Lime Soda",
+          "nameMy": "လီမွန်သံပရာဆိုဒါ",
+          "price": 8500
+        }
+      ]
+    },
+    {
+      "name": "Soft Drinks",
+      "nameMy": "အချိုရည်များ",
+      "sortOrder": 5,
+      "products": [
+        {
+          "slug": "coke",
+          "name": "Coke",
+          "nameMy": "ကိုကာကိုလာ",
+          "variants": [
+            {
+              "size": "Regular",
+              "price": 3500
+            },
+            {
+              "size": "Pitcher",
+              "price": 12900
+            }
+          ]
+        },
+        {
+          "slug": "coke-zero",
+          "name": "Coke Zero",
+          "nameMy": "ကိုကာကိုလာ ဇီးရိုး",
+          "price": 4000
+        },
+        {
+          "slug": "sprite",
+          "name": "Sprite",
+          "nameMy": "စပရိုက်",
+          "variants": [
+            {
+              "size": "Regular",
+              "price": 3500
+            },
+            {
+              "size": "Pitcher",
+              "price": 12900
+            }
+          ]
+        },
+        {
+          "slug": "bottled-water",
+          "name": "Bottled Water",
+          "nameMy": "ရေသန့်ဘူး",
+          "price": 1800
+        },
+        {
+          "slug": "coke-124l",
+          "name": "Coke 1.24L",
+          "nameMy": "ကိုကာကိုလာ ၁.၂၄ လီတာ",
+          "price": 7500
+        }
+      ]
+    }
+  ]
+}

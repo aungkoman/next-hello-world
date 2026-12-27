@@ -2,7 +2,7 @@
 
 One public, bilingual restaurant menu and a staff workspace in Next.js 16, TypeScript, Tailwind and MySQL 8.4. Customers scan a permanent URL and browse without an account. Ordering, checkout and branch-specific pricing are outside this version.
 
-[Mobile preview](docs/mobile.png) · [Staff dashboard preview](docs/dashboard.png) · [Deployment and backups](DEPLOYMENT.md)
+[Menu images and seed data](doc/README.md) · [Mobile preview](docs/mobile.png) · [Staff dashboard preview](docs/dashboard.png) · [Deployment and backups](DEPLOYMENT.md)
 
 ![Sample public menu](docs/menu.png)
 
@@ -32,7 +32,7 @@ npm run dev
 
 Open [the public menu](http://localhost:3000/menu) or [sign in](http://localhost:3000/admin/login). Omit `-- --demo` for a blank menu. The seed skips sample products if categories already exist. It never changes the password or role of an existing account. Remove bootstrap credentials from the environment after setup on a real server.
 
-The optional demo includes the transcribed pizza, pasta, appetizers and pizza puff items from pages 1–10, plus beverages and soft drinks from pages 11–12. Food items use printed MMK prices and explicit pizza size/crust variants; missing combinations are omitted. Product photography is not inferred from the composite menu spreads. To upgrade an earlier demo, run `npm run db:drinks` once. It adds missing drinks, retains existing products by slug and moves the two original sample drinks to drafts. Older sample dishes and [stock photos](PHOTOS.md) remain illustrative. To add printed food items to an existing demo, run `npm run db:printed-menu`; existing slugs, prices and staff edits are preserved. Review the Myanmar translations and remaining menu data before going live.
+The optional demo includes 48 printed menu items and nine sample dishes. To import the printed menu into an existing database, run `npm run db:printed-menu` and `npm run db:drinks`. The food import also fills missing photos for seven pizzas. See [menu images and seed data](doc/README.md) for the source files, upgrade notes and instructions for a menu without sample dishes. Review the prices and Myanmar translations before launch.
 
 ## Managing the menu
 

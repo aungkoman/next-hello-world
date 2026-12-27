@@ -10,7 +10,7 @@ test("promotion dates are validated and edits change the public price", async ({
   await page.getByRole("button", { name: "Add promotion" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Title (English)", { exact: true }).fill(name);
-  await dialog.getByLabel("Linked item").selectOption({ label: "French Fries" });
+  await dialog.getByLabel("Linked item").selectOption({ label: "French Fries (sample)" });
   await dialog.getByLabel("Discount (%)").fill("20");
   await dialog.getByLabel("Starts").fill("2020-01-01T11:00");
   await dialog.getByLabel("Ends").fill("2020-01-01T10:00");

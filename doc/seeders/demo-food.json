@@ -1,0 +1,186 @@
+{
+  "currency": "MMK",
+  "categories": [
+    {
+      "name": "Pizza",
+      "nameMy": "ပီဇာ",
+      "sortOrder": 0,
+      "options": {
+        "sizes": [
+          {
+            "size": "Small",
+            "extra": 0
+          },
+          {
+            "size": "Medium",
+            "extra": 6500
+          },
+          {
+            "size": "Large",
+            "extra": 13000
+          }
+        ],
+        "crusts": [
+          {
+            "crust": "Thin",
+            "extra": 0
+          },
+          {
+            "crust": "Pan",
+            "extra": 1000
+          },
+          {
+            "crust": "Cheese",
+            "extra": 3000
+          }
+        ]
+      },
+      "products": [
+        {
+          "slug": "margherita",
+          "name": "Classic Margherita",
+          "nameMy": "မာဂရီတာပီဇာ",
+          "price": 12900,
+          "description": "Fresh tomatoes, fragrant basil and bubbling mozzarella.",
+          "descriptionMy": "ခရမ်းချဉ်သီး၊ ပင်စိမ်းရွက်နှင့် မိုဇာရယ်လာချိစ်",
+          "image": "/food/margherita.jpg",
+          "bestSeller": false,
+          "isNew": false,
+          "spicy": false,
+          "bannerImage": "/food/hero.jpg",
+          "promotion": null
+        },
+        {
+          "slug": "pepperoni",
+          "name": "Pepperoni",
+          "nameMy": "ပက်ပရိုနီပီဇာ",
+          "price": 14900,
+          "description": "Crispy pepperoni, tomato sauce and melted mozzarella.",
+          "descriptionMy": "ပက်ပရိုနီ၊ ခရမ်းချဉ်သီးဆော့စ်နှင့် မိုဇာရယ်လာချိစ်",
+          "image": "/food/pepperoni.jpg",
+          "bestSeller": true,
+          "isNew": false,
+          "spicy": true,
+          "bannerImage": null,
+          "promotion": null
+        },
+        {
+          "slug": "supreme",
+          "name": "Super Supreme",
+          "nameMy": "စူပါဆူပရင်းပီဇာ",
+          "price": 18900,
+          "description": "Bell peppers, mushrooms, sausage and mozzarella.",
+          "descriptionMy": "ငရုတ်ပွ၊ မှို၊ ဝက်အူချောင်းနှင့် မိုဇာရယ်လာချိစ်",
+          "image": "/food/supreme.jpg",
+          "bestSeller": false,
+          "isNew": false,
+          "spicy": false,
+          "bannerImage": null,
+          "promotion": null
+        },
+        {
+          "slug": "cheese",
+          "name": "Four Cheese",
+          "nameMy": "ချိစ်လေးမျိုးပီဇာ",
+          "price": 14900,
+          "description": "Mozzarella, cheddar, parmesan and creamy ricotta.",
+          "descriptionMy": "မိုဇာရယ်လာ၊ ချက်ဒါ၊ ပါမီဆန်နှင့် ရီကော့တာချိစ်",
+          "image": "/food/cheese.jpg",
+          "bestSeller": false,
+          "isNew": false,
+          "spicy": false,
+          "bannerImage": null,
+          "promotion": null
+        },
+        {
+          "slug": "mushroom",
+          "name": "Mushroom Melt",
+          "nameMy": "မှိုနှင့်ချိစ်ပီဇာ",
+          "price": 16900,
+          "description": "Roasted mushrooms with pepperoni and mozzarella.",
+          "descriptionMy": "မှိုကင်၊ ပက်ပရိုနီနှင့် မိုဇာရယ်လာချိစ်",
+          "image": "/food/mushroom.jpg",
+          "bestSeller": false,
+          "isNew": true,
+          "spicy": false,
+          "bannerImage": null,
+          "promotion": null
+        }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "nameMy": "ပါစတာ",
+      "sortOrder": 1,
+      "products": [
+        {
+          "slug": "carbonara",
+          "name": "Spaghetti Carbonara",
+          "nameMy": "ကာဗိုနာရာ စပါဂတ်တီ",
+          "price": 11900,
+          "description": "Silky spaghetti with crisp bacon, parmesan and black pepper.",
+          "descriptionMy": "ဘေကွန်၊ ပါမီဆန်ချိစ်နှင့် ငရုတ်ကောင်းပါသော စပါဂတ်တီ",
+          "image": "/food/carbonara.jpg",
+          "bestSeller": true,
+          "isNew": false,
+          "spicy": false,
+          "bannerImage": null,
+          "promotion": {
+            "title": "Pasta special",
+            "titleMy": "ပါစတာအထူးလျှော့စျေး",
+            "percent": 15
+          }
+        },
+        {
+          "slug": "bolognese",
+          "name": "Beef Bolognese",
+          "nameMy": "အမဲသား စပါဂတ်တီ",
+          "price": 12900,
+          "description": "Spaghetti tossed in slow-simmered beef and tomato sauce.",
+          "descriptionMy": "အမဲသားနှင့် ခရမ်းချဉ်သီးဆော့စ်ပါသော စပါဂတ်တီ",
+          "image": "/food/bolognese.jpg",
+          "bestSeller": false,
+          "isNew": false,
+          "spicy": false,
+          "bannerImage": null,
+          "promotion": null
+        }
+      ]
+    },
+    {
+      "name": "Appetizers",
+      "nameMy": "အမြည်း",
+      "sortOrder": 2,
+      "products": [
+        {
+          "slug": "wings",
+          "name": "Hot Wings",
+          "nameMy": "ကြက်တောင်ပံအစပ်",
+          "price": 8900,
+          "description": "Crispy chicken wings glazed with tangy chilli sauce.",
+          "descriptionMy": "ငရုတ်သီးဆော့စ်နှင့် ကြက်တောင်ပံကြော်",
+          "image": "/food/wings.jpg",
+          "bestSeller": true,
+          "isNew": false,
+          "spicy": true,
+          "bannerImage": null,
+          "promotion": null
+        },
+        {
+          "slug": "fries",
+          "name": "French Fries (sample)",
+          "nameMy": "အာလူးချောင်းကြော် (နမူနာ)",
+          "price": 4500,
+          "description": "Golden fries with a pinch of sea salt.",
+          "descriptionMy": "ပင်လယ်ဆားအနည်းငယ်ဖြူးထားသော အာလူးချောင်းကြော်",
+          "image": "/food/fries.jpg",
+          "bestSeller": false,
+          "isNew": false,
+          "spicy": false,
+          "bannerImage": null,
+          "promotion": null
+        }
+      ]
+    }
+  ]
+}
