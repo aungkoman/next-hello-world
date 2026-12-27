@@ -32,7 +32,7 @@ npm run dev
 
 Open [the public menu](http://localhost:3000/menu) or [sign in](http://localhost:3000/admin/login). Omit `-- --demo` for a blank menu. The seed skips sample products if categories already exist. It never changes the password or role of an existing account. Remove bootstrap credentials from the environment after setup on a real server.
 
-The optional demo includes beverages and soft drinks from the supplied pages 11–12. To upgrade an earlier demo, run `npm run db:drinks` once. It adds missing drinks, retains existing products by slug and moves the two original sample drinks to drafts. Food prices and [stock photos](PHOTOS.md) remain illustrative. Review the Myanmar translations and remaining menu data before going live.
+The optional demo includes the transcribed pizza, pasta, appetizers and pizza puff items from pages 1–10, plus beverages and soft drinks from pages 11–12. Food items use printed MMK prices and explicit pizza size/crust variants; missing combinations are omitted. Product photography is not inferred from the composite menu spreads. To upgrade an earlier demo, run `npm run db:drinks` once. It adds missing drinks, retains existing products by slug and moves the two original sample drinks to drafts. Older sample dishes and [stock photos](PHOTOS.md) remain illustrative. To add printed food items to an existing demo, run `npm run db:printed-menu`; existing slugs, prices and staff edits are preserved. Review the Myanmar translations and remaining menu data before going live.
 
 ## Managing the menu
 

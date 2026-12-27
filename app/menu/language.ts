@@ -13,6 +13,14 @@ const optionNames: Record<string, string> = {
   "cheese crust": "ချိစ်အနားသား",
   regular: "ပုံမှန်",
   pitcher: "တစ်ကရား",
+  "pan crust": "အထူအနားသား",
+  "extra cheesy sausage bites": "ချိစ်နှင့် ဝက်အူချောင်းအနားသား",
+  "extreme cheese crust": "ချိစ်အနားသားအထူး",
+  "extreme sausage & cheese crust": "ဝက်အူချောင်းနှင့် ချိစ်အနားသားအထူး",
+  "4 pcs": "၄ ခု",
+  "5 pcs": "၅ ခု",
+  "6 pcs": "၆ ခု",
+  "10 pcs": "၁၀ ခု",
 };
 
 export function useLanguage() {

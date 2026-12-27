@@ -1,4 +1,5 @@
 import { seedDrinks } from "./drinks";
+import { seedPrintedMenu } from "./printed-menu";
 import type { Prisma } from "@prisma/client";
 
 // Illustrative dishes, translations and MMK amounts for local development.
@@ -115,6 +116,8 @@ function options(base: number) {
 
 export async function seedMenu(tx: Prisma.TransactionClient) {
   if (await tx.category.count()) {
+    await seedPrintedMenu(tx);
+    await seedDrinks(tx);
     console.log("Skipping sample dishes because categories already exist.");
     return;
   }
@@ -157,5 +160,6 @@ export async function seedMenu(tx: Prisma.TransactionClient) {
       });
     }
   }
+  await seedPrintedMenu(tx);
   await seedDrinks(tx);
 }
