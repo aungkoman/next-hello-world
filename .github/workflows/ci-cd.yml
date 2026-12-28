@@ -1,0 +1,95 @@
+name: Menu CI and deployment
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MYSQL_DATABASE: menu_test
+          MYSQL_USER: menu
+          MYSQL_PASSWORD: ci-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysql -h 127.0.0.1 -umenu -pci-only menu_test -e 'SELECT 1'"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      DATABASE_URL: mysql://menu:ci-only@127.0.0.1:3306/menu_test
+      AUTH_URL: http://localhost:3000
+      AUTH_SECRET: disposable-ci-only-secret-for-menu-tests
+      ADMIN_EMAIL: ci@example.com
+      ADMIN_PASSWORD: disposable-ci-password
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run db:migrate
+      - run: npm run db:seed -- --demo
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 25
+    concurrency:
+      group: qr-menu-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check that main still points to this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Deploy the tested revision over SSH
+        shell: bash
+        env:
+          HOST: ${{ vars.SSH_HOST }}
+          USERNAME: ${{ vars.SSH_USER }}
+          PORT: ${{ vars.SSH_PORT || '22' }}
+          PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          HOST_KEYS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key_dir=$(mktemp -d)
+          trap 'rm -f "$key_dir/key" "$key_dir/hosts"' EXIT
+          printf '%s\n' "$PRIVATE_KEY" > "$key_dir/key"
+          printf '%s\n' "$HOST_KEYS" > "$key_dir/hosts"
+          unset PRIVATE_KEY HOST_KEYS
+          git archive --format=tar.gz "$GITHUB_SHA" app lib prisma public scripts/deploy.sh \
+            package.json package-lock.json tsconfig.json next.config.ts postcss.config.mjs ecosystem.config.js |
+            ssh -i "$key_dir/key" -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$key_dir/hosts" -o ConnectTimeout=20 "$USERNAME@$HOST" \
+              "set -eu; mkdir -p ~/qr-menu/releases; cd ~/qr-menu/releases; \
+               mkdir '$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT'; \
+               cd '$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT'; tar -xzf -; bash scripts/deploy.sh"

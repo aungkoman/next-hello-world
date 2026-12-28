@@ -50,7 +50,38 @@ menu.example.com {
 
 Verify `/menu`, `/admin/login` and the QR code destination on the public domain.
 
-## Updates
+## GitHub Actions
+
+The [workflow](.github/workflows/ci-cd.yml) checks pull requests to `main`, pushes to `main` and manual runs. It builds and runs Playwright against a temporary MySQL database on the GitHub runner. Only the test database receives the demo seed.
+
+For automated deployments, use the following setup in place of the manual installation and update commands. The Linux deployment account needs Node.js 24, npm, PM2, Bash, tar and curl available in a noninteractive SSH session. Use a dedicated SSH key and install its public key in that account's `authorized_keys`.
+
+```sh
+umask 077
+mkdir -p ~/qr-menu/shared/uploads
+touch ~/qr-menu/shared/.env
+chmod 600 ~/qr-menu/shared/.env
+```
+
+Configure that file with the production values above. Keep the external MySQL credentials on the server. If moving an existing installation, copy its uploads and configuration into `shared` first. Back up the database and reserve port 3000 and the PM2 name `qr-menu` for this service.
+
+In GitHub **Settings → Environments**, create `production`, restrict it to `main` and add these values.
+
+| Type | Name | Value |
+| --- | --- | --- |
+| Variable | `SSH_HOST` | Server hostname or IPv4 address |
+| Variable | `SSH_USER` | Deployment account |
+| Variable | `SSH_PORT` | Optional, defaults to 22 |
+| Secret | `SSH_PRIVATE_KEY` | Dedicated private key including header and footer |
+| Secret | `SSH_KNOWN_HOSTS` | Verified OpenSSH known_hosts line for the host, using `[host]:port` for a custom port |
+
+Verify the host key through the server console. Under **Settings → Secrets and variables → Actions → Variables**, set the **repository variable** `DEPLOY_ENABLED` to `true`. Run **Menu CI and deployment** on `main` from the Actions tab for the first deployment. Further pushes to `main` deploy after checks pass. Set the variable to `false` to pause deployment.
+
+For a fresh database, temporarily add the admin values to the shared file, then run `cd ~/qr-menu/current && npm run db:seed -- --demo` once after the first deployment. Remove the bootstrap values, run `pm2 restart qr-menu`, configure `pm2 startup` and set up HTTPS as above.
+
+The server builds each revision under `~/qr-menu/releases` before applying migrations and switching PM2. A failed menu check triggers an attempt to restart the previous successful release. Migrations stay applied, so keep schema changes backward compatible. Periodically remove obsolete release directories, retaining the current and previous working versions.
+
+## Manual updates
 
 Back up MySQL and uploads first. For a simple in-place update, schedule downtime while replacing the build.
 
