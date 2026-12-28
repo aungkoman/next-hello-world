@@ -2,13 +2,13 @@
 
 One public, bilingual restaurant menu and a staff workspace in Next.js 16, TypeScript, Tailwind and MySQL 8.4. Customers scan a permanent URL and browse without an account. Ordering, checkout and branch-specific pricing are outside this version.
 
-[Mobile preview](docs/mobile.png) · [Staff dashboard preview](docs/dashboard.png) · [Deployment and backups](DEPLOYMENT.md)
+[Mobile preview](docs/mobile.png) · [Staff dashboard preview](docs/dashboard.png) · [PM2 and external MySQL](PM2.md) · [Docker deployment](DEPLOYMENT.md)
 
 ![Sample public menu](docs/menu.png)
 
 ## Initial setup and run locally
 
-You need Node.js 24 or newer, npm and Docker Compose v2 (Docker Desktop on Windows). Clone the project and run the commands below from its root.
+You need Node.js 24 or newer and npm. With an existing MySQL database, follow the [PM2 guide](PM2.md). The local database setup below uses Docker Compose v2 (Docker Desktop on Windows).
 
 If `.env` does not exist yet, copy the template. In PowerShell:
 
@@ -77,4 +77,4 @@ To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable 
 
 ## Production
 
-Follow [DEPLOYMENT.md](DEPLOYMENT.md) for the web container, secrets, migrations, HTTPS, image storage and backups. Configure a permanent public HTTPS origin before distributing codes. A phone scanning a localhost QR code would try to open its own loopback address.
+Use [PM2 with external MySQL](PM2.md) or [Docker Compose](DEPLOYMENT.md). Configure a permanent public HTTPS origin before distributing codes. A phone scanning a localhost QR code would try to open its own loopback address.
