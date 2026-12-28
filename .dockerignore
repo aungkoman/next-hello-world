@@ -11,6 +11,9 @@
 !lib/**
 !prisma/
 !prisma/**
+!doc/seeders/beverages.json
+!doc/seeders/demo-food.json
+!doc/seeders/printed-menu.json
 !public/
 !public/**
 **/.env*

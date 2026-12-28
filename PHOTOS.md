@@ -1,4 +1,4 @@
-# Sample menu photography
+# Menu photography
 
 The demo uses WebP files in `public/food`. The 17 pizza photos come from [Pizza png](docs/Pizza%20png/Pizza%20png/). The appetizers, puffs, pasta, drinks and Seafood Deluxe banner come from [Menu Page png](docs/Menu%20Page%20png/png/). The garlic breads share one image, as do the Coke options. Several drinks use crops of the same group photo.
 
@@ -23,3 +23,7 @@ The original JPEGs remain available for existing installations. These stock phot
 | fries.jpg | [Jahra Tasfia Reza](https://www.pexels.com/@jahratreza/) | [Delicious French Fries with Ketchup on Wooden Board](https://www.pexels.com/photo/delicious-french-fries-with-ketchup-on-wooden-board-39850007/) |
 | lemonade.jpg | [Oben Kural](https://www.pexels.com/@obenkural/) | [Photo of Pouring Lemon Juice into a Glass](https://www.pexels.com/photo/photo-of-pouring-lemon-juice-into-a-glass-18490285/) |
 | iced-tea.jpg | [Shameel mukkath](https://www.pexels.com/@shameel-mukkath-3421394/) | [Cold Drink with Lemon Slices](https://www.pexels.com/photo/cold-drink-with-lemon-slices-11009226/) |
+
+The group photo displayed with the drinks comes from the supplied menu spread for pages 11–12. The app uses a web-optimized copy of the spread and displays its lower section above the price list.
+
+All 17 files in [public/food/pizzas/](public/food/pizzas/) are WebP copies of the supplied transparent pizza photos. See [the image index](doc/README.md#pizza-photos) for the original PNGs archived in the repository, supplied WebPs and product slugs.

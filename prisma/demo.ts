@@ -27,7 +27,8 @@ export const menu = [
 export async function seedMenu(tx: Prisma.TransactionClient) {
   if (await tx.category.count()) {
     console.log("Skipping sample dishes because categories already exist.");
-    return;
+  } else {
+    await seedSampleFood(tx);
   }
   for (const [order, { name, nameMy, products }] of menu.entries()) {
     const category = await tx.category.create({ data: { name, nameMy, sortOrder: order } });
