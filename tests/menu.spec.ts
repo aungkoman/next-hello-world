@@ -9,12 +9,27 @@ test("mobile search, pricing, category selection and saved language", async ({ p
   await expect(page.getByText("Best sellers", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375);
   await page.getByRole("button", { name: "Pizza", exact: true }).click();
-  await expect(page.getByRole("link", { name: "Hot Wings" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "BBQ Chicken Wings" })).toHaveCount(0);
   await page.getByRole("searchbox").fill("pepperoni");
-  await page.getByRole("link", { name: "Pepperoni", exact: true }).click();
+  await page.getByRole("link", { name: "Double Pepperoni", exact: true }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.locator("tbody tr")).toHaveCount(9);
-  await expect(dialog).toContainText("14,900 Ks");
+  await expect(dialog.locator("tbody tr")).toHaveCount(11);
+  await expect(dialog.getByRole("row", { name: "Small Pan" })).toContainText("18,900 Ks");
+  await expect(dialog.getByRole("row", { name: "Large Extra Cheesy Sausage Bites" })).toContainText(
+    "68,900 Ks",
+  );
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  await page.goto("/menu/bbq-chicken-wings");
+  await expect(dialog.locator("tbody td")).toHaveText([
+    "4 pcs",
+    "14,900 Ks",
+    "6 pcs",
+    "19,900 Ks",
+    "10 pcs",
+    "33,900 Ks",
+  ]);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await page.getByLabel("Language").selectOption("my");
@@ -22,7 +37,8 @@ test("mobile search, pricing, category selection and saved language", async ({ p
   await expect(page.getByRole("button", { name: "ပီဇာ", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375);
   await page.goto("/menu/carbonara");
-  await expect(dialog).toContainText("10,115 ကျပ်");
+  await expect(dialog).toContainText("28,900 ကျပ်");
+  await expect(dialog.locator("del")).toHaveCount(0);
   expect((await page.goto("/menu/missing-item"))?.status()).toBe(404);
 });
 
@@ -65,7 +81,7 @@ test("category, draft, photo, variants, publish, sell out and delete", async ({ 
   await page.getByLabel("Name (English)").fill(name);
   await page.getByRole("combobox", { name: "Category" }).selectOption({ label: category });
   await page.getByLabel("Price (MMK)").fill("7400");
-  await page.locator("input[type=file]").setInputFiles("public/food/cheese.jpg");
+  await page.locator("input[type=file]").setInputFiles("public/food/double-cheese.webp");
   await page.getByText("Save item").click();
   await expect(page).toHaveURL(/\/admin\/products$/);
   await guest.goto("/menu");

@@ -37,7 +37,7 @@ Create the first administrator with a unique password of 12 or more characters a
 )
 ```
 
-For a disposable demo database, append `-- --demo` to the seed command above to include example products, prices and [stock photos](PHOTOS.md). Production menus should use restaurant-approved data.
+For a disposable demo database, append `-- --demo` to the seed command above to include products, prices and [photos from the supplied menu](PHOTOS.md). Production menus should use restaurant-approved data.
 
 ```bash
 docker compose up -d web

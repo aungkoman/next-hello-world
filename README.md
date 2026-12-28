@@ -40,7 +40,7 @@ npm run dev
 
 Open [the public menu](http://localhost:3000/menu) or [sign in](http://localhost:3000/admin/login). To start with a blank menu instead, omit `-- --demo` from the seed command. The seed skips sample products if categories already exist and never changes the password or role of an existing account. Remove bootstrap credentials from the environment after setup on a real server.
 
-The optional demo uses illustrative MMK prices, translations and [stock photographs](PHOTOS.md). Replace them with approved data and branding before going live.
+The optional demo includes 48 items in six categories, with prices and [photos from the supplied menu](PHOTOS.md). Review the descriptions, Myanmar translations, best-seller selections and prices before publishing.
 
 ## Managing the menu
 

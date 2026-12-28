@@ -109,12 +109,14 @@ function Featured({ banners, products }: Pick<MenuData, "banners"> & { products:
 function categoryIcon(category: string) {
   switch (category.toLowerCase()) {
     case "pizza":
+    case "jumbo pizza puff":
       return Pizza;
     case "pasta":
       return Soup;
     case "appetizers":
       return Drumstick;
     case "beverages":
+    case "soft drinks":
       return CupSoda;
     default:
       return Utensils;
