@@ -2,37 +2,45 @@
 
 One public, bilingual restaurant menu and a staff workspace in Next.js 16, TypeScript, Tailwind and MySQL 8.4. Customers scan a permanent URL and browse without an account. Ordering, checkout and branch-specific pricing are outside this version.
 
-[Menu images and seed data](doc/README.md) · [Mobile preview](docs/mobile.png) · [Staff dashboard preview](docs/dashboard.png) · [Deployment and backups](DEPLOYMENT.md)
+[Mobile preview](docs/mobile.png) · [Staff dashboard preview](docs/dashboard.png) · [PM2 and external MySQL](PM2.md) · [Docker deployment](DEPLOYMENT.md)
 
 ![Sample public menu](docs/menu.png)
 
-## Run locally
+## Initial setup and run locally
 
-Use Node.js 24, npm and Docker Compose v2. Clone the project, then run these commands in its root.
+You need Node.js 24 or newer and npm. With an existing MySQL database, follow the [PM2 guide](PM2.md). The local database setup below uses Docker Compose v2 (Docker Desktop on Windows).
 
-```sh
-cp .env.example .env
-chmod 600 .env
-npm ci
-npx prisma generate
+If `.env` does not exist yet, copy the template. In PowerShell:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-Edit `.env` before starting MySQL.
+On macOS or Linux, use `cp .env.example .env`. Do not overwrite an existing `.env`.
 
-- Generate three independent secrets using `openssl rand -hex 32` for `MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD` and `AUTH_SECRET`.
-- Replace `REPLACE_WITH_MYSQL_PASSWORD` inside `DATABASE_URL` with the same hex value used for `MYSQL_PASSWORD`.
-- Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` to your own initial login. Use at least 12 characters and at most 72 UTF-8 bytes. Keep `AUTH_URL=http://localhost:3000` for development.
+Before starting the app, edit `.env` and set:
+
+- `MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD` and `AUTH_SECRET` to three different random secrets. You can generate them with Node.js by running `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` three times.
+- `DATABASE_URL` to use the exact same password as `MYSQL_PASSWORD`, replacing `REPLACE_WITH_MYSQL_PASSWORD`. Keep the password URL-safe; the generated hex value is suitable.
+- `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the first administrator. Use a password with at least 12 characters and at most 72 UTF-8 bytes.
+- `AUTH_URL` as `http://localhost:3000` for local development.
+
+Leave the four `R2_*` values blank to store uploads in the persistent local uploads directory. Keep `.env` private; it is ignored by Git.
+
+Install dependencies, create the database schema, add the initial admin account and sample menu, then start the app:
 
 ```sh
+npm ci
+npx prisma generate
 docker compose up -d --wait db
 npm run db:migrate
 npm run db:seed -- --demo
 npm run dev
 ```
 
-Open [the public menu](http://localhost:3000/menu) or [sign in](http://localhost:3000/admin/login). Omit `-- --demo` for a blank menu. The seed skips sample products if categories already exist. It never changes the password or role of an existing account. Remove bootstrap credentials from the environment after setup on a real server.
+Open [the public menu](http://localhost:3000/menu) or [sign in](http://localhost:3000/admin/login). To start with a blank menu instead, omit `-- --demo` from the seed command. The seed skips sample products if categories already exist and never changes the password or role of an existing account. Remove bootstrap credentials from the environment after setup on a real server.
 
-The optional demo includes 48 printed menu items and nine sample dishes. To import the printed menu into an existing database, run `npm run db:printed-menu` and `npm run db:drinks`. The food import also links all 17 supplied pizza photos, fills missing photos and replaces the old Hawaiian stock image. To update photos only on an existing database, run `npm run db:menu-images`; custom staff photos, prices and availability are preserved. See [menu images and seed data](doc/README.md) for the source files, upgrade notes and instructions for a menu without sample dishes. Review the prices and Myanmar translations before launch.
+The optional demo includes 48 items in six categories, with prices and [photos from the supplied menu](PHOTOS.md). Review the descriptions, Myanmar translations, best-seller selections and prices before publishing.
 
 ## Managing the menu
 
@@ -69,4 +77,4 @@ To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable 
 
 ## Production
 
-Follow [DEPLOYMENT.md](DEPLOYMENT.md) for the web container, secrets, migrations, HTTPS, image storage and backups. Configure a permanent public HTTPS origin before distributing codes. A phone scanning a localhost QR code would try to open its own loopback address.
+Use [PM2 with external MySQL](PM2.md) or [Docker Compose](DEPLOYMENT.md). Configure a permanent public HTTPS origin before distributing codes. A phone scanning a localhost QR code would try to open its own loopback address.

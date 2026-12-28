@@ -1,6 +1,12 @@
 # Menu photography
 
-The sample dishes use stock photos licensed under the [Pexels License](https://www.pexels.com/license/). Replace these illustrations with photos of the actual dishes before publishing a restaurant menu.
+The demo uses WebP files in `public/food`. The 17 pizza photos come from [Pizza png](docs/Pizza%20png/Pizza%20png/). The appetizers, puffs, pasta, drinks and Seafood Deluxe banner come from [Menu Page png](docs/Menu%20Page%20png/png/). The garlic breads share one image, as do the Coke options. Several drinks use crops of the same group photo.
+
+The six complete spreads are in [public/food/menu-pages](public/food/menu-pages/). Page 9 shows a misprint for medium Seafood Deluxe with Extra Cheesy Sausage Bites. The demo uses the confirmed price of 56,900 Ks.
+
+## Earlier sample menu
+
+The original JPEGs remain available for existing installations. These stock photos are licensed under the [Pexels License](https://www.pexels.com/license/).
 
 | File in `public/food` | Photographer | Original photo |
 | --- | --- | --- |

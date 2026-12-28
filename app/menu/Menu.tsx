@@ -120,11 +120,15 @@ function drinkIcon(category: string) {
 function categoryIcon(category: string) {
   switch (category.trim().toLowerCase()) {
     case "pizza":
+    case "jumbo pizza puff":
       return Pizza;
     case "pasta":
       return Soup;
     case "appetizers":
       return Drumstick;
+    case "beverages":
+    case "soft drinks":
+      return CupSoda;
     default:
       return drinkIcon(category) ?? Utensils;
   }

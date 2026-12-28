@@ -24,7 +24,7 @@ test("promotion dates are validated and edits change the public price", async ({
     await guest.goto("/menu/fries");
     const product = guest.getByRole("dialog");
     await expect(product).toContainText(name);
-    await expect(product).toContainText("3,600 Ks");
+    await expect(product).toContainText("7,920 Ks");
 
     await edit.click();
     await expect(dialog.getByLabel("Starts")).toHaveValue("2020-01-01T11:00");
@@ -32,7 +32,7 @@ test("promotion dates are validated and edits change the public price", async ({
     await dialog.getByRole("button", { name: "Save promotion" }).click();
     await expect(dialog).toBeHidden();
     await guest.reload();
-    await expect(product).toContainText("4,500 Ks");
+    await expect(product).toContainText("9,900 Ks");
     await expect(product).not.toContainText(name);
   } finally {
     await guest.close();
@@ -51,8 +51,8 @@ test("staff can add an image banner and remove it after preview", async ({ page,
   await page.getByRole("button", { name: "Add banner" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Title (English)", { exact: true }).fill(name);
-  await dialog.getByLabel("Linked item").selectOption({ label: "Four Cheese" });
-  await dialog.locator("input[type=file]").setInputFiles("public/food/cheese.jpg");
+  await dialog.getByLabel("Linked item").selectOption({ label: "Double Cheese" });
+  await dialog.locator("input[type=file]").setInputFiles("public/food/double-cheese.webp");
   await dialog.getByRole("button", { name: "Save banner" }).click();
   const remove = page.getByRole("button", { name: "Delete " + name });
   await expect(remove).toBeVisible();
@@ -61,7 +61,7 @@ test("staff can add an image banner and remove it after preview", async ({ page,
     await guest.getByLabel("Next banner").click();
     await expect(guest.getByRole("heading", { name })).toBeVisible();
     const hero = guest.getByRole("region", { name: "Featured" });
-    await expect(hero.getByRole("link")).toHaveAttribute("href", "/menu/cheese");
+    await expect(hero.getByRole("link")).toHaveAttribute("href", "/menu/double-cheese");
   } finally {
     await guest.close();
     page.once("dialog", (prompt) => prompt.accept());
@@ -107,7 +107,7 @@ test("deleting a draft keeps its banner hidden until staff reactivate it", async
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Title (English)", { exact: true }).fill(title);
   await dialog.getByLabel("Linked item").selectOption({ label: name + " (Draft)" });
-  await dialog.locator("input[type=file]").setInputFiles("public/food/cheese.jpg");
+  await dialog.locator("input[type=file]").setInputFiles("public/food/double-cheese.webp");
   await dialog.getByRole("button", { name: "Save banner" }).click();
   const banner = page.locator(".adm-list-row").filter({ hasText: title });
   await expect(banner).toContainText("Hidden");

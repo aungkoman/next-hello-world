@@ -1,5 +1,7 @@
 # Deploy the QR menu
 
+For a server running Node.js directly with an external database, use [PM2 and external MySQL](PM2.md).
+
 These instructions use a single Linux server, Bash, Docker Engine and Docker Compose v2 with `--wait` support. Run commands from the checkout. Compose binds the web server and MySQL to the host loopback interface. A reverse proxy on the host can publish the menu over HTTPS.
 
 ## Configure a fresh installation
@@ -37,7 +39,7 @@ Create the first administrator with a unique password of 12 or more characters a
 )
 ```
 
-For a disposable demo database, append `-- --demo` to the seed command above to include example products, prices and [stock photos](PHOTOS.md). Production menus should use restaurant-approved data.
+For a disposable demo database, append `-- --demo` to the seed command above to include products, prices and [photos from the supplied menu](PHOTOS.md). Production menus should use restaurant-approved data.
 
 ```bash
 docker compose up -d web
